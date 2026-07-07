@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELNISYA TRANS - Tour & Travel</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif;}
+        :root {
+            --ungu: #5a189a;
+            --kuning: #ffd60a;
+            --biru: #0077b6;
+            --hitam: #212121;
+            --putih: #ffffff;
+            --abu: #f8f9fa;
+        }
+        body {color: var(--hitam); line-height: 1.6;}
+        .container {width: 90%; max-width: 1200px; margin: 0 auto;}
+
+        /* Header */
+        header {background: var(--putih); box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top:0; z-index:999;}
+        .nav-wrap {display: flex; justify-content: space-between; align-items: center; padding: 12px 0; flex-wrap: wrap;}
+        .logo {font-size: 22px; font-weight: bold; color: var(--ungu); display: flex; align-items: center; gap: 8px;}
+        nav ul {display: flex; gap: 25px; list-style: none; flex-wrap: wrap;}
+        nav a {text-decoration: none; color: var(--hitam); font-weight: 500; transition: 0.3s;}
+        nav a:hover {color: var(--ungu);}
+        .btn-wa {background: #25d366; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold;}
+        .menu-hp {display: none; font-size: 28px; cursor: pointer;}
+
+        /* Banner */
+        .banner {background: linear-gradient(rgba(90,24,154,0.8), rgba(0,119,182,0.8)); color: white; text-align: center; padding: 100px 20px;}
+        .banner h1 {font-size: 42px; margin-bottom: 15px;}
+        .banner p {font-size: 20px; margin-bottom: 25px;}
+        .btn-group {display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;}
+        .btn {padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; border: none; cursor: pointer;}
+        .btn-utama {background: var(--kuning); color: var(--hitam);}
+        .btn-kedua {background: white; color: var(--ungu);}
+
+        /* Bagian Umum */
+        section {padding: 50px 0;}
+        h2 {text-align: center; font-size: 30px; color: var(--ungu); margin-bottom: 35px; position: relative;}
+        h2::after {content: ''; width: 80px; height: 3px; background: var(--kuning); position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);}
+
+        /* Layanan */
+        .grid-4 {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 25px;}
+        .card {background: var(--abu); padding: 25px; border-radius: 8px; text-align: center; border-top: 4px solid var(--ungu); transition: 0.3s;}
+        .card:hover {transform: translateY(-5px);}
+        .card h3 {margin: 15px 0; color: var(--biru);}
+
+        /* Rute */
+        table {width: 100%; border-collapse: collapse; margin-top: 15px;}
+        th, td {padding: 12px; text-align: left; border-bottom: 1px solid #ddd;}
+        th {background: var(--ungu); color: white;}
+        tr:hover {background: #f0f0f0;}
+
+        /* Armada & Galeri */
+        .grid-3 {display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 25px;}
+        .armada-card {background: white; border: 1px solid #eee; border-radius: 8px; padding: 20px; text-align: center; transition: 0.3s;}
+        .armada-card:hover {box-shadow: 0 5px 15px rgba(0,0,0,0.1);}
+        .galeri-img {width: 100%; height: 180px; background: #ddd; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #666; margin-bottom: 12px;}
+
+        /* Formulir & Kontak */
+        .kontak-bungkus {display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;}
+        .kontak-box {background: var(--abu); padding: 30px; border-radius: 8px;}
+        .kontak-box p {margin: 10px 0; font-size: 16px;}
+        .kontak-box a {color: var(--ungu); font-weight: 500; text-decoration: none;}
+        .form-group {margin-bottom: 15px;}
+        .form-group label {display: block; margin-bottom: 5px; font-weight: 500;}
+        .form-group input, .form-group select, .form-group textarea {width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 15px;}
+        .form-group textarea {resize: vertical; min-height: 100px;}
+        .map-box {width: 100%; height: 300px; border-radius: 8px; overflow: hidden; margin-top: 15px; border: 1px solid #ddd;}
+
+        /* Footer */
+        footer {background: var(--hitam); color: white; text-align: center; padding: 25px 0; margin-top: 30px;}
+
+        /* Tombol WA Melayang */
+        .wa-float {position: fixed; bottom: 20px; right: 20px; z-index: 999;}
+        .wa-float a {background: #25d366; color: white; padding: 12px 18px; border-radius: 50px; font-size: 22px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;}
+
+        /* Responsif HP */
+        @media(max-width:768px){
+            nav ul {display: none; position: absolute; top:60px; left:0; width:100%; background: white; flex-direction: column; padding:20px; box-shadow:0 5px 10px rgba(0,0,0,0.1); gap:15px;}
+            nav ul.aktif {display: flex;}
+            .menu-hp {display: block;}
+            .banner h1 {font-size: 28px;}
+            .kontak-bungkus {grid-template-columns: 1fr;}
+            .btn-wa {margin-top: 10px; display: inline-block;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container nav-wrap">
+        <div class="logo">🚐 ELNISYA TRANS</div>
+        <nav>
+            <div class="menu-hp" onclick="bukaMenu()">☰</div>
+            <ul id="menuUtama">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#rute">Rute & Jadwal</a></li>
+                <li><a href="#armada">Armada</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#pesan">Pesan Tiket</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li><a href="https://wa.me/6282280314654" class="btn-wa">Pesan WA</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Banner -->
+<section class="banner" id="beranda">
+    <div class="container">
+        <h1>Perjalanan Nyaman, Aman & Tepat Waktu</h1>
+        <p>ELNISYA TRANS Tour & Travel | Layanan Door to Door Terpercaya Pangandaran - Jabodetabek</p>
+        <div class="btn-group">
+            <a href="#rute" class="btn btn-utama">Lihat Rute</a>
+            <a href="#pesan" class="btn btn-kedua">Pesan Tiket</a>
+        </div>
+    </div>
+</section>
+
+<!-- Layanan -->
+<section id="layanan">
+    <div class="container">
+        <h2>Layanan Kami</h2>
+        <div class="grid-4">
+            <div class="card">
+                <h3>🚐 Rute Tetap</h3>
+                <p>Pangandaran ↔ Jabodetabek, Tasikmalaya ↔ Jabodetabek, antar jemput alamat</p>
+            </div>
+            <div class="card">
+                <h3>🚗 Sewa Mobil</h3>
+                <p>Charter pribadi, keluarga, rombongan, rute khusus</p>
+            </div>
+            <div class="card">
+                <h3>✈️ Antar Bandara</h3>
+                <p>Soekarno-Hatta, Kertajati, Husein Sastranegara</p>
+            </div>
+            <div class="card">
+                <h3>🏕️ Wisata & Ziarah</h3>
+                <p>Paket wisata Pangandaran, wisata alam, ziarah wali</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rute & Jadwal -->
+<section id="rute" style="background:var(--abu);">
+    <div class="container">
+        <h2>Rute & Jadwal Perjalanan</h2>
+        <table>
+            <tr>
+                <th>Rute Perjalanan</th>
+                <th>Jam Berangkat</th>
+                <th>Harga Mulai</th>
+            </tr>
+            <tr>
+                <td>Pangandaran → Bogor/Depok/Jakarta</td>
+                <td>07.00 & 19.00 WIB</td>
+                <td>Rp 250.000 / orang</td>
+            </tr>
+            <tr>
+                <td>Pangandaran → Bekasi/Tangerang</td>
+                <td>07.00 & 19.00 WIB</td>
+                <td>Rp 260.000 / orang</td>
+            </tr>
+            <tr>
+                <td>Jabodetabek → Pangandaran</td>
+                <td>06.00 & 18.30 WIB</td>
+                <td>Rp 250.000 / orang</td>
+            </tr>
+            <tr>
+                <td>Tasikmalaya/Banjar → Jakarta</td>
+                <td>08.00 WIB</td>
+                <td>Rp 180.000 / orang</td>
+            </tr>
+        </table>
+        <p style="margin-top:15px; text-align:center; color:#555;">*Semua harga sudah termasuk layanan antar jemput alamat (Door to Door) tanpa biaya tambahan</p>
+    </div>
+</section>
+
+<!-- Armada & Galeri -->
+<section id="armada">
+    <div class="container">
+        <h2>Armada & Fasilitas</h2>
+        <div class="grid-3">
+            <div class="armada-card">
+                <div class="galeri-img">Foto Avanza/Xpander</div>
+                <h3>Toyota Avanza / Xpander</h3>
+                <p>Kapasitas 5-6 orang | AC dingin | Charger HP | Kursi empuk</p>
+            </div>
+            <div class="armada-card">
+                <div class="galeri-img">Foto Hiace/Elf</div>
+                <h3>Toyota Hiace / Isuzu Elf</h3>
+                <p>Kapasitas 12-15 orang | Ruang luas | Bagasi banyak | Hiburan</p>
+            </div>
+            <div class="armada-card">
+                <div class="galeri-img">Foto Stargazer/Sigra</div>
+                <h3>Hyundai Stargazer / Daihatsu Sigra</h3>
+                <p>Desain modern | Bersih terawat | Nyaman untuk keluarga</p>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:20px; font-weight:500;">Semua armada rutin diservis, bersih, dan dilengkapi asuransi penumpang.</p>
+    </div>
+</section>
+
+<!-- Tentang Kami -->
+<section id="tentang" style="background:var(--abu);">
+    <div class="container">
+        <h2>Tentang ELNISYA TRANS</h2>
+        <div style="max-width:800px; margin:0 auto; text-align:center;">
+            <p style="margin-bottom:15px;"><strong>ELNISYA TRANS Tour & Travel</strong> adalah jasa layanan perjalanan darat terpercaya yang berpusat di Kabupaten Pangandaran, Jawa Barat. Berdiri untuk memudahkan masyarakat bepergian dengan aman, nyaman, dan harga terjangkau.</p>
+            <p>Dikelola langsung oleh <strong>Muhammad Ilham</strong>, kami mengutamakan layanan Door to Door, ketepatan waktu, serta keselamatan setiap penumpang.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Formulir Pemesanan & Kontak -->
+<section id="pesan">
+    <div class="container">
+        <h2>Pesan Tiket & Hubungi Kami</h2>
+        <div class="kontak-bungkus">
+            <!-- Formulir Pemesanan -->
+            <div class="kontak-box">
+                <h3 style="color:var(--ungu); margin-bottom:15px;">Formulir Pemesanan</h3>
+                <form action="https://wa.me/6282280314654" method="get" target="_blank">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" name="text" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" placeholder="Contoh: 0812xxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rute Perjalanan</label>
+                        <select required>
+                            <option value="">Pilih Rute</option>
+                            <option>Pangandaran → Jabodetabek</option>
+                            <option>Jabodetabek → Pangandaran</option>
+                            <option>Tasikmalaya → Jakarta</option>
+                            <option>Sewa Mobil / Charter</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal & Jam Berangkat</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah Penumpang</label>
+                        <input type="number" min="1" placeholder="Contoh: 3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat Jemput & Antar</label>
+                        <textarea placeholder="Tuliskan alamat lengkap jemput dan antar tujuan"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-utama" style="width:100%;">Kirim Pesanan ke WhatsApp</button>
+                </form>
+            </div>
+
+            <!-- Info Kontak & Peta -->
+            <div class="kontak-box" id="kontak">
+                <h3 style="color:var(--ungu); margin-bottom:15px;">Informasi Kontak</h3>
+                <p><strong>👤 Pemilik:</strong> Muhammad Ilham</p>
+                <p><strong>📞 WhatsApp / Telp:</strong> <a href="https://wa.me/6282280314654" target="_blank">0822 8031 4654</a></p>
+                <p><strong>📍 Alamat:</strong> Dusun Cipangasih Blok Batu Tagog RT 27 RW 10, Desa Kertaharja, Kec. Cimerak, Kab. Pangandaran</p>
+                <p><strong>⏰ Jam Operasional:</strong> Setiap Hari 07.00 - 21.00 WIB</p>
+                
+                <h4 style="margin-top:20px; margin-bottom:10px;">Lokasi Kami</h4>
+                <div class="map-box">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126576.8176394069!2d108.48607545!3d-7.7117577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e651d5e5e5e5e5f%3A0x4030bfbca5c2b20!2sKertaharja%2C%20Cimerak%2C%20Kabupaten%20Pangandaran%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>© 2026 ELNISYA TRANS Tour & Travel | Semua Hak Dilindungi Undang-Undang</p>
+        <p style="margin-top:5px; font-size:14px;">Layanan Perjalanan Darat Terpercaya Pangandaran - Jabodetabek</p>
+    </div>
+</footer>
+
+<!-- Tombol WA Melayang -->
+<div class="wa-float">
+    <a href="https://wa.me/6282280314654" target="_blank" title="Hubungi via WhatsApp">💬</a>
+</div>
+
+<script>
+// Buka tutup menu di HP
+function bukaMenu(){
+    const menu = document.getElementById('menuUtama');
+    menu.classList.toggle('aktif');
+}
+
+// Efek gulir halus
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+            target.scrollIntoView({behavior:'smooth', block:'start'});
+            // Tutup menu jika di HP
+            document.getElementById('menuUtama').classList.remove('aktif');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
